@@ -2,6 +2,47 @@
 
 Thank you for your interest in contributing to the AI-SDLC Framework specification. This document explains how to participate.
 
+## Issue-first, please — it ships your idea faster
+
+**If you have a bug report, feature request, or code change in mind, please open an Issue before opening a PR.** This is the path of least resistance for both contributors and maintainers, and we mean it sincerely — it's not about gatekeeping, it's about leveraging the autonomous orchestrator that powers this repo.
+
+### Why issue-first?
+
+This repo dogfoods its own autonomous pipeline. Maintainers pick up Issues via `/ai-sdlc execute <task-id>`, which:
+
+1. Creates an isolated worktree for the change
+2. Dispatches an AI developer subagent to implement against the Issue's acceptance criteria
+3. Runs three reviewer subagents (code, test, security) on the resulting diff
+4. Signs a cryptographic attestation of the review
+5. Opens the PR with verdict + envelope + linked Issue
+
+The end-to-end cycle from `/ai-sdlc execute` to PR-opened is typically 5–20 minutes for small-to-medium changes. That's faster than most contributor PRs land.
+
+### External-contributor PRs have real overhead
+
+External PRs work, and we welcome them — but the cryptographic trust chain creates friction:
+
+- **Reviewer signing keys aren't onboarded** for external machines. The attestation gate requires `AI_SDLC_LEGACY_VERDICTS=1` escape for now.
+- **Any rebase invalidates the attestation envelope.** The fork-PR rebase + maintainer-resign cycle takes 30+ minutes.
+- **Branch protection requires specific status checks.** Until [AISDLC-380.2](backlog/tasks/) lands, some checks need maintainer intervention.
+
+If you've found a bug or want a feature, opening an Issue and letting `/ai-sdlc execute` handle the implementation is almost always the better experience.
+
+### When a PR is the right choice
+
+You absolutely should open a PR (not an Issue) when:
+
+- You're a maintainer running `/ai-sdlc execute` locally (that's how all internal work lands)
+- You're contributing a one-line typo / link / formatting fix where the Issue and PR would be the same content
+- You're a security researcher disclosing a critical vulnerability (please email `security@reliablegenius.io` first)
+- You're an external contributor who has already done the work and prefers to carry it through — that's welcome, just see the "Issue link required" note below
+
+### Issue link required on PRs
+
+CI enforces that every PR body references an Issue via a closing keyword (`Closes #123`, `Fixes #456`, `Resolves #789`). The `ai-sdlc/issue-link` status check fails open PRs missing this link. To fix: open an Issue, then edit the PR body to add the link — the check re-runs automatically when the body is saved.
+
+Maintainers can bypass with the `ci:no-issue-required` label for self-evident chore PRs (release-please bumps, dependency upgrades), but this is exceptional.
+
 ## Types of Contributions
 
 ### Spec Edits (Normative)
