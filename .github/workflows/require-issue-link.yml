@@ -1,0 +1,99 @@
+name: Require Issue Link
+
+# Enforces that every PR body links a closing-keyword Issue (Closes/Fixes/Resolves #NNN).
+#
+# Rationale (operator decision 2026-05-20): external contributor PRs without a
+# linked issue create disproportionate maintainer overhead — the trust-chain
+# attestation flow requires per-machine signing keys, fork-PR rebase invalidates
+# envelopes, and reviewer fan-out has to be re-driven. An issue-first flow lets
+# maintainers triage and implement via /ai-sdlc execute, which goes through the
+# autonomous pipeline natively.
+#
+# Override (operator-only): add label `ci:no-issue-required` to bypass. Use
+# sparingly for self-evident chore PRs (CHANGELOG entries, release-please bumps,
+# dependency upgrades) where an issue is overkill.
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, ready_for_review, labeled, unlabeled]
+    branches: [main]
+
+# Concurrency dedupes rapid PR-body edits.
+concurrency:
+  group: require-issue-link-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Require linked issue
+    runs-on: ubuntu-latest
+    # Skip drafts — they get the gate when flipped to ready_for_review.
+    if: github.event.pull_request.draft == false
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+    steps:
+      - name: Check PR body for issue link
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          # Operator-only override: label `ci:no-issue-required` skips the gate.
+          if printf '%s' "$PR_LABELS" | grep -q 'ci:no-issue-required'; then
+            echo "Bypass label 'ci:no-issue-required' present — skipping issue-link check."
+            gh api "repos/${REPO}/statuses/${HEAD_SHA}" \
+              -X POST \
+              -F state=success \
+              -F context='ai-sdlc/issue-link' \
+              -F description='Bypassed via ci:no-issue-required label' \
+              -F target_url="https://github.com/${REPO}/pull/${PR_NUMBER}" \
+              > /dev/null
+            exit 0
+          fi
+
+          # Match GitHub's auto-close keywords (case-insensitive).
+          # See: https://docs.github.com/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue
+          PATTERN='(close|closes|closed|fix|fixes|fixed|resolve|resolves|resolved)[[:space:]]+#[0-9]+'
+
+          if printf '%s' "$PR_BODY" | grep -iqE "$PATTERN"; then
+            echo "Found closing-keyword issue link in PR body."
+            gh api "repos/${REPO}/statuses/${HEAD_SHA}" \
+              -X POST \
+              -F state=success \
+              -F context='ai-sdlc/issue-link' \
+              -F description='Linked issue found in PR body' \
+              -F target_url="https://github.com/${REPO}/pull/${PR_NUMBER}" \
+              > /dev/null
+            exit 0
+          fi
+
+          echo "::error::PR body must reference an Issue with a closing keyword (e.g. 'Closes #123')"
+          echo ""
+          echo "Why: external contributor PRs without a linked issue create"
+          echo "disproportionate maintainer overhead. The issue-first flow lets"
+          echo "maintainers triage and ship the change through /ai-sdlc execute"
+          echo "natively."
+          echo ""
+          echo "How to fix:"
+          echo "  1. Open an Issue describing the work this PR addresses."
+          echo "  2. Edit this PR body to add 'Closes #<issue-number>' on its own line."
+          echo "  3. The check re-runs automatically when the PR body is saved."
+          echo ""
+          echo "Maintainer override: add label 'ci:no-issue-required' (use sparingly)."
+
+          gh api "repos/${REPO}/statuses/${HEAD_SHA}" \
+            -X POST \
+            -F state=failure \
+            -F context='ai-sdlc/issue-link' \
+            -F description='PR body must reference an Issue (Closes/Fixes/Resolves #N)' \
+            -F target_url="https://github.com/${REPO}/pull/${PR_NUMBER}" \
+            > /dev/null
+
+          exit 1
