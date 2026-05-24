@@ -11,3 +11,5 @@ export * from './draft-capture.js';
 export * from './incode-linter.js';
 export * from './pr-comment-parser.js';
 export * from './triage-rubric.js';
+export * from './auto-triage.js';
+export * from './invoker-loader.js';
