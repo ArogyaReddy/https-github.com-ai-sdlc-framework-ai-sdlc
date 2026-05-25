@@ -1,5 +1,92 @@
 # Changelog
 
+## [0.11.0](https://github.com/ai-sdlc-framework/ai-sdlc/compare/pipeline-cli-v0.10.0...pipeline-cli-v0.11.0) (2026-05-25)
+
+
+### Features
+
+* add cli-compliance-audit export CLI + deterministic .tar.gz bundle (AISDLC-325) ([#651](https://github.com/ai-sdlc-framework/ai-sdlc/issues/651)) ([25feb30](https://github.com/ai-sdlc-framework/ai-sdlc/commit/25feb302de5f9c6cccecfbe6c66377ceb5d64067))
+* allow orchestrator Codex spawner selection (AISDLC-326) ([#497](https://github.com/ai-sdlc-framework/ai-sdlc/issues/497)) ([b38f429](https://github.com/ai-sdlc-framework/ai-sdlc/commit/b38f4292c971f0fd013a1f994e8676341aeca2f2))
+* **ci:** content-address envelope filenames via git patch-id (AISDLC-398) ([#632](https://github.com/ai-sdlc-framework/ai-sdlc/issues/632)) ([b15e312](https://github.com/ai-sdlc-framework/ai-sdlc/commit/b15e31238e25aad0c411dd863421458ae99ad5fe))
+* **ci:** flaky-test convention + nightly workflow + pre-commit short-circuit (AISDLC-371 reopen) ([#561](https://github.com/ai-sdlc-framework/ai-sdlc/issues/561)) ([21e3f2d](https://github.com/ai-sdlc-framework/ai-sdlc/commit/21e3f2d5a9d7aed7a475b49f7a87f831b2f9eb9c))
+* **cli-deps:** RFC-0041 Phase 3.2 — recommendedWorkerKind annotation (AISDLC-377.5) ([#591](https://github.com/ai-sdlc-framework/ai-sdlc/issues/591)) ([724df65](https://github.com/ai-sdlc-framework/ai-sdlc/commit/724df65721318851763d276d1ecfd07ca3033400))
+* **deps:** promote AI_SDLC_DEPS_COMPOSITION default-ON (AISDLC-410) ([#642](https://github.com/ai-sdlc-framework/ai-sdlc/issues/642)) ([154639b](https://github.com/ai-sdlc-framework/ai-sdlc/commit/154639ba182066beb193ee83b10d6b0528ad9976))
+* **dispatch:** RFC-0041 Phase 1.5 — iteration mechanism (Conductor-triggered, Worker-driven session resumption) [needs-human-attention] (AISDLC-377.2) ([#586](https://github.com/ai-sdlc-framework/ai-sdlc/issues/586)) ([8dfcfa0](https://github.com/ai-sdlc-framework/ai-sdlc/commit/8dfcfa03a6de7e6d6158c4780f233aba2296c2f7))
+* **docs:** agentic scope-creep prevention guardrails (AISDLC-308) ([#630](https://github.com/ai-sdlc-framework/ai-sdlc/issues/630)) ([705fef8](https://github.com/ai-sdlc-framework/ai-sdlc/commit/705fef8da784a890c5885547be81e262e7ea4c5b))
+* **docs:** prohibit subagent inline OQ resolution + add reviewer check (AISDLC-298) ([#540](https://github.com/ai-sdlc-framework/ai-sdlc/issues/540)) ([fb55bad](https://github.com/ai-sdlc-framework/ai-sdlc/commit/fb55badb5c7fbf6cb2f38918baf30addb45df685))
+* emit transcript leaves after reviewer runs (AISDLC-383.8) ([#602](https://github.com/ai-sdlc-framework/ai-sdlc/issues/602)) ([87fc52b](https://github.com/ai-sdlc-framework/ai-sdlc/commit/87fc52b2b8f31270eba9a96aaff5e56640a27aca))
+* **execute:** accept GH issue numbers (Option A: inline TaskSpec + sourceKind) (AISDLC-393, closes [#612](https://github.com/ai-sdlc-framework/ai-sdlc/issues/612)) ([#620](https://github.com/ai-sdlc-framework/ai-sdlc/issues/620)) ([ca72663](https://github.com/ai-sdlc-framework/ai-sdlc/commit/ca726635122417a890c29a5be2a72852164f7e8d))
+* **hooks:** pre-push DoR gate (AISDLC-370) ([#565](https://github.com/ai-sdlc-framework/ai-sdlc/issues/565)) ([6814cdf](https://github.com/ai-sdlc-framework/ai-sdlc/commit/6814cdf21e3a077e14dacb2bd604cd1201fd5552))
+* **orchestrator:** add --spawner claude (real shell-out to claude -p) (AISDLC-349) ([#510](https://github.com/ai-sdlc-framework/ai-sdlc/issues/510)) ([36eeac2](https://github.com/ai-sdlc-framework/ai-sdlc/commit/36eeac2cb9d1a4e9ba698761f46bc8a45aaf2194))
+* **orchestrator:** add compliance-posture wizard step to ai-sdlc init (AISDLC-324) ([#546](https://github.com/ai-sdlc-framework/ai-sdlc/issues/546)) ([dbeaac2](https://github.com/ai-sdlc-framework/ai-sdlc/commit/dbeaac229555dbc5ba79099f1c158bb00fd42fae))
+* **orchestrator:** add HC_cost admission channel per RFC-0009 §7.4 (AISDLC-318) ([#649](https://github.com/ai-sdlc-framework/ai-sdlc/issues/649)) ([c7e1a4e](https://github.com/ai-sdlc-framework/ai-sdlc/commit/c7e1a4ef5e2097bb4ea66289a508086e2e28bb94))
+* **orchestrator:** add JSONL vector storage + cli-embedding-gc (AISDLC-338) ([#660](https://github.com/ai-sdlc-framework/ai-sdlc/issues/660)) ([3f4d9d4](https://github.com/ai-sdlc-framework/ai-sdlc/commit/3f4d9d438bccb92f565dd0989cf7a68bfe61fbda))
+* **orchestrator:** add resume-from-draft + rework-pr recovery paths (AISDLC-273) ([#489](https://github.com/ai-sdlc-framework/ai-sdlc/issues/489)) ([39acbcb](https://github.com/ai-sdlc-framework/ai-sdlc/commit/39acbcb4fd44650cbbbeace5bbaf2e6772998bac))
+* **orchestrator:** decisions-pending TUI pane + multi-surface notify (AISDLC-292) ([#541](https://github.com/ai-sdlc-framework/ai-sdlc/issues/541)) ([86facd2](https://github.com/ai-sdlc-framework/ai-sdlc/commit/86facd2eca7006ee302e7704e645e946995d87b1))
+* **orchestrator:** default spawner = claude + ANTHROPIC_API_KEY warning (AISDLC-352) ([#532](https://github.com/ai-sdlc-framework/ai-sdlc/issues/532)) ([7863ca2](https://github.com/ai-sdlc-framework/ai-sdlc/commit/7863ca2e41a3aaeb2ec8ebabf9bf6e7eeee40daf))
+* **orchestrator:** flip v6 attestation default-ON (AISDLC-409) ([#641](https://github.com/ai-sdlc-framework/ai-sdlc/issues/641)) ([1640698](https://github.com/ai-sdlc-framework/ai-sdlc/commit/1640698a36634ba31f0521ac449dbcae3943e3d0))
+* **orchestrator:** harden estimation log + cache for Phase-5 concurrency (AISDLC-328) ([#661](https://github.com/ai-sdlc-framework/ai-sdlc/issues/661)) ([8f55cb7](https://github.com/ai-sdlc-framework/ai-sdlc/commit/8f55cb7cf86fe0c38637cb710ef7d1ccea1b4044))
+* **orchestrator:** Pattern X — dev pushes, Conductor reconciles (AISDLC-396) ([#621](https://github.com/ai-sdlc-framework/ai-sdlc/issues/621)) ([dae8a58](https://github.com/ai-sdlc-framework/ai-sdlc/commit/dae8a588739c81c6a645f26a2c903da692c70609))
+* **orchestrator:** promote AI_SDLC_AUTONOMOUS_ORCHESTRATOR default-ON (AISDLC-411) ([#644](https://github.com/ai-sdlc-framework/ai-sdlc/issues/644)) ([4fa6041](https://github.com/ai-sdlc-framework/ai-sdlc/commit/4fa604171768228d54497aa7a250cae5ccf0a1c5))
+* **orchestrator:** reconcile sub-tick + reviewer-pass cache (AISDLC-418) ([#662](https://github.com/ai-sdlc-framework/ai-sdlc/issues/662)) ([8bbb777](https://github.com/ai-sdlc-framework/ai-sdlc/commit/8bbb77796b30fd40b9f2686c8964df384cf0c958))
+* **orchestrator:** RFC-0016 Phase 4 — Stage B LLM tie-breaker + Q5 ensemble (AISDLC-282) ([#514](https://github.com/ai-sdlc-framework/ai-sdlc/issues/514)) ([53efd12](https://github.com/ai-sdlc-framework/ai-sdlc/commit/53efd12c2707f9d47083f7d22a4623f376e39abf))
+* **orchestrator:** rfc-0016 phase 5 — per-class bias + 3-state token + pr-comment (AISDLC-283) ([#522](https://github.com/ai-sdlc-framework/ai-sdlc/issues/522)) ([c76c443](https://github.com/ai-sdlc-framework/ai-sdlc/commit/c76c44303e248b671fef2b344f61aa9e9d71b9d8))
+* **orchestrator:** rfc-0025 phase 5 coverage-gap + determinism + op-time-cost (AISDLC-306) ([#665](https://github.com/ai-sdlc-framework/ai-sdlc/issues/665)) ([d0e5307](https://github.com/ai-sdlc-framework/ai-sdlc/commit/d0e5307ee6a560ecb5a29cf50f85e6b7da855c79))
+* **orchestrator:** RFC-0025 refit phase 1 — quality monitoring substrate salvage (AISDLC-302) ([#550](https://github.com/ai-sdlc-framework/ai-sdlc/issues/550)) ([aeb5de9](https://github.com/ai-sdlc-framework/ai-sdlc/commit/aeb5de995a999d9e21474a61fc02d1422940d2c5))
+* **orchestrator:** rfc-0036 phase 4 — cli-import-spec spec-kit bridge (AISDLC-329) ([#668](https://github.com/ai-sdlc-framework/ai-sdlc/issues/668)) ([f935954](https://github.com/ai-sdlc-framework/ai-sdlc/commit/f935954c817d1bd41125ede01e58267436affc1b))
+* **orchestrator:** rfc-0036 phase 5 dor gate at import (AISDLC-330) ([#670](https://github.com/ai-sdlc-framework/ai-sdlc/issues/670)) ([2520a13](https://github.com/ai-sdlc-framework/ai-sdlc/commit/2520a132d0c7c0c6a28747885ac002e94f3f4d9e))
+* **orchestrator:** RFC-0041 Phase 2 — supervisor daemon + claude-p-shell Worker (AISDLC-377.3) ([#588](https://github.com/ai-sdlc-framework/ai-sdlc/issues/588)) ([e14bbc9](https://github.com/ai-sdlc-framework/ai-sdlc/commit/e14bbc9e8d5b54695da0d6adf5069a9315e33b30))
+* **orchestrator:** warn on legacy --spawner claude-cli (AISDLC-377.4) ([#590](https://github.com/ai-sdlc-framework/ai-sdlc/issues/590)) ([c44fc87](https://github.com/ai-sdlc-framework/ai-sdlc/commit/c44fc87425383869eea131f3a897f92572ce2af1))
+* **orchestrator:** wire emitDorDecisions into DorReadiness filter (AISDLC-395) ([#616](https://github.com/ai-sdlc-framework/ai-sdlc/issues/616)) ([6c82370](https://github.com/ai-sdlc-framework/ai-sdlc/commit/6c823706b2b3fb97784e28938447b10e8d480a44))
+* Phase 1 Merkle leaf index + root computation (AISDLC-383.2) ([#594](https://github.com/ai-sdlc-framework/ai-sdlc/issues/594)) ([ef183d7](https://github.com/ai-sdlc-framework/ai-sdlc/commit/ef183d7a13d51d5840372efc616406c6ea460655))
+* Phase 1 transcript capture in reviewer subagents (AISDLC-383.1) ([#593](https://github.com/ai-sdlc-framework/ai-sdlc/issues/593)) ([bc55b5c](https://github.com/ai-sdlc-framework/ai-sdlc/commit/bc55b5c5c2c5dd72f7840005f1171748a51390c4))
+* **pipeline-cli:** RFC-0035 Phase 1 — Decision resource schema + cli-decisions {list, show, add} (AISDLC-285) ([#504](https://github.com/ai-sdlc-framework/ai-sdlc/issues/504)) ([019cdfe](https://github.com/ai-sdlc-framework/ai-sdlc/commit/019cdfe265a3301580c003c06a792d6e1ef89c03))
+* **quality:** RFC-0025 refit phase 3 — multi-window recurrence + first-capture MTTR (AISDLC-304) ([#566](https://github.com/ai-sdlc-framework/ai-sdlc/issues/566)) ([a084c68](https://github.com/ai-sdlc-framework/ai-sdlc/commit/a084c68122fe259fc86180e34a69b06259dc4141))
+* RFC-0011 DoR upstream-OQ gate (AISDLC-296) ([#507](https://github.com/ai-sdlc-framework/ai-sdlc/issues/507)) ([8332994](https://github.com/ai-sdlc-framework/ai-sdlc/commit/83329947a4fa0987968a06d7ca99b72945c5a725))
+* RFC-0016 Phase 1 — Stage A signals + class-default fallback (AISDLC-279) ([#495](https://github.com/ai-sdlc-framework/ai-sdlc/issues/495)) ([5c8dd02](https://github.com/ai-sdlc-framework/ai-sdlc/commit/5c8dd02163f81e00ba439eb00ef4acaf6d997661))
+* RFC-0016 Phase 2 — estimate log writer + class cache (AISDLC-280) ([#498](https://github.com/ai-sdlc-framework/ai-sdlc/issues/498)) ([023e845](https://github.com/ai-sdlc-framework/ai-sdlc/commit/023e8454479ad452e19ba4273f8fab958e8f7f1f))
+* RFC-0016 Phase 3 — measurement + monthly-rotated calibration writer (AISDLC-281) ([#508](https://github.com/ai-sdlc-framework/ai-sdlc/issues/508)) ([bedec2e](https://github.com/ai-sdlc-framework/ai-sdlc/commit/bedec2e3c0b40cf097ad9f05fc27b8d444016619))
+* rfc-0016 phase 6 — soak + drift detection + class proposals (AISDLC-284) ([#524](https://github.com/ai-sdlc-framework/ai-sdlc/issues/524)) ([986895a](https://github.com/ai-sdlc-framework/ai-sdlc/commit/986895a57f3d297ed6d5edd7a1838086d121edd1))
+* RFC-0024 refit phase 1 — draft capture state machine + tiered deletion (AISDLC-320) ([#549](https://github.com/ai-sdlc-framework/ai-sdlc/issues/549)) ([0cf19ed](https://github.com/ai-sdlc-framework/ai-sdlc/commit/0cf19edac71d64e8bf7f48269c6620e8ba0b6387))
+* RFC-0024 Refit Phase 2 — Shared classifier substrate (AISDLC-321) ([#669](https://github.com/ai-sdlc-framework/ai-sdlc/issues/669)) ([086449f](https://github.com/ai-sdlc-framework/ai-sdlc/commit/086449fbf0c93a27e35ca008dac0e204da434d43))
+* rfc-0025 phase 2 confidence-bucketed classifier (AISDLC-303) ([#672](https://github.com/ai-sdlc-framework/ai-sdlc/issues/672)) ([4552c9f](https://github.com/ai-sdlc-framework/ai-sdlc/commit/4552c9fc5cb605bfc68f8f91d23a2c1c6c6143bd))
+* rfc-0025 phase 4 suggest-only attribution + config schema (AISDLC-305) ([#676](https://github.com/ai-sdlc-framework/ai-sdlc/issues/676)) ([e8c5d75](https://github.com/ai-sdlc-framework/ai-sdlc/commit/e8c5d75befdaad9735ec17d63e7887b1f51d4da7))
+* RFC-0035 phase 2 — stage-a scorer and dep-graph blast-radius (AISDLC-286) ([#512](https://github.com/ai-sdlc-framework/ai-sdlc/issues/512)) ([d926466](https://github.com/ai-sdlc-framework/ai-sdlc/commit/d926466cb4f6f2b41055f45cf21e295b080d76b0))
+* rfc-0035 phase 3 — stage B rubric scorer + actor routing (AISDLC-287) ([#521](https://github.com/ai-sdlc-framework/ai-sdlc/issues/521)) ([d2a9eb4](https://github.com/ai-sdlc-framework/ai-sdlc/commit/d2a9eb4f7dda662b85bc708839a28b3560204777))
+* ship rfc-0025 phase 6 upstream reporting and namespace enforce (AISDLC-307) ([#569](https://github.com/ai-sdlc-framework/ai-sdlc/issues/569)) ([2ffb846](https://github.com/ai-sdlc-framework/ai-sdlc/commit/2ffb846260294737ad641c269ab9763df76f764c))
+* **spec:** add dispatch board protocol + in-session-agent worker (AISDLC-377.1) ([#576](https://github.com/ai-sdlc-framework/ai-sdlc/issues/576)) ([0685b95](https://github.com/ai-sdlc-framework/ai-sdlc/commit/0685b9512661fb6c9fe29b41dc6f70216b7a345c))
+* **spec:** rfc-0035 phase 5 — stage c llm classifier + corpus (AISDLC-289) ([#673](https://github.com/ai-sdlc-framework/ai-sdlc/issues/673)) ([4745f93](https://github.com/ai-sdlc-framework/ai-sdlc/commit/4745f93acd0cbcc884f2354f8fae215656aa866b))
+* **spec:** rfc-0035 phase 9 override-driven calibration loop (AISDLC-293) ([#677](https://github.com/ai-sdlc-framework/ai-sdlc/issues/677)) ([14f44f9](https://github.com/ai-sdlc-framework/ai-sdlc/commit/14f44f9ac517bed49e9a005730b311a92f38d93c))
+* **spec:** rfc-0036 phase 6 import-spec reconcile drift handling (AISDLC-331) ([#674](https://github.com/ai-sdlc-framework/ai-sdlc/issues/674)) ([30435ac](https://github.com/ai-sdlc-framework/ai-sdlc/commit/30435ac835f616a54b810b391664229b7fe3d165))
+* v6 envelope schema + signer (RFC-0042 phase 2) (AISDLC-383.3) ([#598](https://github.com/ai-sdlc-framework/ai-sdlc/issues/598)) ([666858d](https://github.com/ai-sdlc-framework/ai-sdlc/commit/666858d89a7f7149dde5d1ab63296fe3568d7be2))
+* wire rfc-0011 dor clarification rounds into decision catalog (AISDLC-288) ([#511](https://github.com/ai-sdlc-framework/ai-sdlc/issues/511)) ([bec9699](https://github.com/ai-sdlc-framework/ai-sdlc/commit/bec96993f13e450013ffe48518a21fbcf6a1242e))
+
+
+### Bug Fixes
+
+* **ci:** DoR ingress workflow fails the status check on violations (AISDLC-379) ([#625](https://github.com/ai-sdlc-framework/ai-sdlc/issues/625)) ([1aee660](https://github.com/ai-sdlc-framework/ai-sdlc/commit/1aee660d1a3014b71b7558c54e6239e4b562b78e))
+* **ci:** v5 attestation rebase-fragility + queue/orchestration robustness (AISDLC-369) ([#559](https://github.com/ai-sdlc-framework/ai-sdlc/issues/559)) ([9c7d01c](https://github.com/ai-sdlc-framework/ai-sdlc/commit/9c7d01c15a29bd7094c38dd010eec73d83df82db))
+* drop compliance-audit manifest self-sha + validate regime + honest AC-8 test (AISDLC-416) ([#664](https://github.com/ai-sdlc-framework/ai-sdlc/issues/664)) ([8b0312a](https://github.com/ai-sdlc-framework/ai-sdlc/commit/8b0312aa3fc22c7769b5b1cebe342d943323d6b9))
+* harden Codex spawn bridge output handling ([#500](https://github.com/ai-sdlc-framework/ai-sdlc/issues/500)) ([42ed716](https://github.com/ai-sdlc-framework/ai-sdlc/commit/42ed7160152b99884225873f65186d9559a8d4ea))
+* **orchestrator:** add OpenPullRequestExists filter to close deadlock (AISDLC-361) ([#534](https://github.com/ai-sdlc-framework/ai-sdlc/issues/534)) ([09d78be](https://github.com/ai-sdlc-framework/ai-sdlc/commit/09d78be549eb5cab6d2ba7289183d0bdf100a4ee))
+* **orchestrator:** address PR [#576](https://github.com/ai-sdlc-framework/ai-sdlc/issues/576) unaddressed majors + file AISDLC-380 governance task (AISDLC-377.1) ([#577](https://github.com/ai-sdlc-framework/ai-sdlc/issues/577)) ([87aab49](https://github.com/ai-sdlc-framework/ai-sdlc/commit/87aab494b340e43c38d0dfc64e3d5d0943cd1ba0))
+* **orchestrator:** auto-rearm after force-push + branch-slug helper (AISDLC-356) ([#533](https://github.com/ai-sdlc-framework/ai-sdlc/issues/533)) ([6a36c62](https://github.com/ai-sdlc-framework/ai-sdlc/commit/6a36c62deb4c233bda989bea952b8fbf42188670))
+* **orchestrator:** parent-must-be-on-main guard in state check + loop tick (AISDLC-358) ([#528](https://github.com/ai-sdlc-framework/ai-sdlc/issues/528)) ([f4a48b7](https://github.com/ai-sdlc-framework/ai-sdlc/commit/f4a48b7625dc3eb03bb3b26395442ba087f857bf))
+* **orchestrator:** parseClaudeOutput strips markdown fences + extracts embedded JSON (AISDLC-351) ([#515](https://github.com/ai-sdlc-framework/ai-sdlc/issues/515)) ([a03dd41](https://github.com/ai-sdlc-framework/ai-sdlc/commit/a03dd416112c12dbcbc6cd2ccea548133fe0a0b2))
+* **orchestrator:** pipeline error propagation + PR auto-promote + gh PATH detection (AISDLC-354) ([#531](https://github.com/ai-sdlc-framework/ai-sdlc/issues/531)) ([b365b2b](https://github.com/ai-sdlc-framework/ai-sdlc/commit/b365b2bcbd701e14e39f5b0b6fb1777d6b9cdd56))
+* **orchestrator:** resume-from-draft stale verdict + verdict shape + degenerate retry (AISDLC-355) ([#527](https://github.com/ai-sdlc-framework/ai-sdlc/issues/527)) ([117f4b9](https://github.com/ai-sdlc-framework/ai-sdlc/commit/117f4b9f33b23b3df4c4ffdea6aa32c43a6416fb))
+* **orchestrator:** scrub GIT_DIR/GIT_WORK_TREE/GIT_INDEX_FILE in checkpoint.ts production git calls (AISDLC-260) ([#461](https://github.com/ai-sdlc-framework/ai-sdlc/issues/461)) ([af8c8ca](https://github.com/ai-sdlc-framework/ai-sdlc/commit/af8c8ca59814cf23d5cb6b53d49038955359293e))
+* **orchestrator:** skip parent-branch-guard in GH merge-queue probe (AISDLC-363) ([#537](https://github.com/ai-sdlc-framework/ai-sdlc/issues/537)) ([bfe412d](https://github.com/ai-sdlc-framework/ai-sdlc/commit/bfe412d47c3d3fbf78a3387efea62561d7818659))
+* **reference:** handle loader-private YAML kinds without false-positive warnings (AISDLC-265) ([#474](https://github.com/ai-sdlc-framework/ai-sdlc/issues/474)) ([e51029c](https://github.com/ai-sdlc-framework/ai-sdlc/commit/e51029c0da04ac4ef6025281579361470e2039ff))
+* **tui:** align CRITICAL PATH + OPERATOR THROUGHPUT panel borders (AISDLC-259) ([#459](https://github.com/ai-sdlc-framework/ai-sdlc/issues/459)) ([4326a80](https://github.com/ai-sdlc-framework/ai-sdlc/commit/4326a800967158f3807ea778d8259e7f607246b7))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @ai-sdlc/reference bumped to 0.11.0
+
 ## [0.10.0](https://github.com/ai-sdlc-framework/ai-sdlc/compare/pipeline-cli-v0.1.0...pipeline-cli-v0.10.0) (2026-05-11)
 
 
